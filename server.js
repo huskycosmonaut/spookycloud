@@ -1,3 +1,9 @@
+const nodemailer = require('nodemailer');
+const crypto = require('crypto'); // Built-in Node module to generate secure random codes
+
+// Temporary in-memory databases for our authentication flow
+const unverifiedUsers = {}; // Stores { email: { username, password, code, expires } }
+const verifiedUsers = [];    // Stores fully activated user profiles
 const express = require('express');
 const app = express();
 const PORT = 3000;
