@@ -346,3 +346,103 @@ textarea:focus {
 .send-comment-btn:hover {
     background-color: #ff8906;
 }
+/* Auth Layout Styling */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+/* Ensure that if auth-container has the 'hidden' class, it completely vanishes! */
+.auth-wrapper.hidden {
+    display: none !important;
+}
+
+.form-card {
+    background: #1a1a2e;
+    border: 2px solid #e94560;
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 24px rgba(233, 69, 96, 0.2);
+}
+
+.form-card h2 {
+    color: #fff;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.form-subtitle {
+    color: #8b8b9f;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: #e94560;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: #0f0f1e;
+    border: 1px solid #30475e;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+    transition: border 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #e94560;
+    outline: none;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    background: #e94560;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.auth-btn:hover {
+    background: #ff5274;
+}
+
+/* Helper Utilities */
+.hidden {
+    display: none !important;
+}
+
+.resend-text {
+    text-align: center;
+    font-size: 13px;
+    color: #8b8b9f;
+    margin-top: 15px;
+}
+
+.resend-text a {
+    color: #e94560;
+    text-decoration: none;
+}

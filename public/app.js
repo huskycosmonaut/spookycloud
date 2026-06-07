@@ -8,15 +8,23 @@ navButtons.forEach(button => {
         navButtons.forEach(btn => btn.classList.remove('active'));
         
         // 2. Add the "active" highlight to the clicked button
-        button.classList.add('active');
+        button.classList.add('active'); // <-- FIX: Added .classList back here!
 
         // 3. Hide all pages completely
         pages.forEach(page => page.classList.add('hidden'));
 
-        // 4. Find the target page ID and unhide it
+        // 4. Hide the authentication container when switching tabs
+        const authContainer = document.getElementById('auth-container');
+        if (authContainer) {
+            authContainer.classList.add('hidden');
+        }
+
+        // 5. Find the target page ID and unhide it
         const targetPageId = button.getAttribute('data-target');
         const targetPage = document.getElementById(targetPageId);
-        targetPage.classList.remove('hidden');
+        if (targetPage) {
+            targetPage.classList.remove('hidden');
+        }
     });
 });
 // ==========================================
@@ -91,3 +99,86 @@ document.addEventListener('click', (e) => {
         inputField.value = '';
     }
 });
+// ==========================================
+// EMAIL AUTHENTICATION INTERACTION ENGINE
+// ==========================================
+
+const signupForm = document.getElementById('signup-form');
+const verifyForm = document.getElementById('verify-form');
+const signupBox = document.getElementById('signup-box');
+const verifyBox = document.getElementById('verify-box');
+
+// Global state variable to store the email during the registration session
+let sessionEmail = '';
+
+// 1. Intercept the Signup Form Submission
+if (signupForm) {
+    signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); // Stop page reload
+
+        const username = document.getElementById('signup-username').value.trim();
+        const email = document.getElementById('signup-email').value.trim();
+        const password = document.getElementById('signup-password').value;
+
+        sessionEmail = email; // Save email for the verification step
+
+        try {
+            // Send signup payload to backend Node server
+            const response = await fetch('/api/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert(data.message);
+                // UI Switch: Slide the signup box out and reveal the 6-digit pin gate
+                signupBox.classList.add('hidden');
+                verifyBox.classList.remove('hidden');
+            } else {
+                alert(`Signup Failed: ${data.message}`);
+            }
+        } catch (error) {
+            console.error('Error during signup fetch:', error);
+            alert('Server error. Make sure your backend server is running.');
+        }
+    });
+}
+
+// 2. Intercept the 6-Digit Verification Form Submission
+if (verifyForm) {
+    verifyForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const code = document.getElementById('verify-code').value.trim();
+
+        try {
+            // Send the code and email payload to verify endpoint
+            const response = await fetch('/api/auth/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: sessionEmail, code: code })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert(data.message);
+                // Clear the authentication wrapper view or redirect to app dashboard
+                document.getElementById('auth-container').innerHTML = `
+                    <div class="form-card" style="text-align: center;">
+                        <h2>Success! 🎉</h2>
+                        <p style="color: #fff; margin-top: 15px;">Your account is fully activated. Welcome to Spookycloud Arcade!</p>
+                    </div>
+                `;
+            } else {
+                alert(`Verification Failed: ${data.message}`);
+            }
+        } catch (error) {
+            console.error('Error during verification fetch:', error);
+            alert('Server verification error. Try again.');
+        }
+    });
+}

@@ -83,4 +83,60 @@
 
     <script src="app.js"></script>
 </body>
-</html>
+</html><div id="auth-container" class="auth-wrapper">
+    
+    <div id="signup-box" class="form-card">
+        <h2>Create Player Card 👾</h2>
+        <p class="form-subtitle">Join the Spookycloud Arcade</p>
+        
+        <form id="signup-form">
+            <div class="input-group">
+                <label for="signup-username">Username</label>
+                <input type="text" id="signup-username" placeholder="@huskycosmonaut" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="signup-email">Email Address</label>
+                <input type="email" id="signup-email" placeholder="you@example.com" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="••••••••" required>
+            </div>
+            <div id="login-page" class="app-page hidden">
+
+    <div id="auth-container" class="auth-wrapper">
+        <div id="signup-box" class="form-card">
+            <h2>Create Player Card 👾</h2>
+            ... (your signup form code) ...
+        </div>
+
+        <div id="verify-box" class="form-card hidden">
+            <h2>Enter Verification Code 📬</h2>
+            ... (your verification form code) ...
+        </div>
+    </div>
+
+</div>
+            
+            <button type="submit" class="auth-btn">Send Verification Code</button>
+        </form>
+    </div>
+
+    <div id="verify-box" class="form-card hidden">
+        <h2>Enter Verification Code 📬</h2>
+        <p class="form-subtitle">We sent a 6-digit activation key to your inbox.</p>
+        
+        <form id="verify-form">
+            <div class="input-group">
+                <label for="verify-code">6-Digit Code</label>
+                <input type="text" id="verify-code" placeholder="123456" maxlength="6" pattern="\d{6}" required>
+            </div>
+            
+            <button type="submit" class="auth-btn verify-btn">Activate Account 🔥</button>
+        </form>
+        <p class="resend-text">Didn't get it? <a href="#" id="resend-link">Resend Code</a></p>
+    </div>
+
+</div>
