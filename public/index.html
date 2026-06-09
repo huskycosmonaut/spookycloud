@@ -14,7 +14,8 @@
             <h1>☁️👻 Spookycloud</h1>
             <div class="nav-menu">
                 <button class="nav-btn active" data-target="feed-page">Feed</button>
-                <button class="nav-btn" data-target="match-page">Match</button> <button class="nav-btn" data-target="profile-page">Profile</button>
+                <button class="nav-btn" data-target="match-page">Match</button> 
+                <button class="nav-btn" data-target="profile-page">Profile</button>
                 <button class="nav-btn" data-target="settings-page">Settings</button>
             </div>
         </header>
@@ -27,29 +28,29 @@
                 </form>
             </div>
             
-          <div class="feed">
-    <div class="story-card" data-post-id="post_01">
-        <div class="story-header">
-            <h3>@huskycosmonaut</h3>
-            <button class="follow-btn" data-user="@huskycosmonaut">Follow</button>
-        </div>
-        <p class="story-text">My code finally pushed to GitHub and it felt like magic. 🌌</p>
-        
-        <div class="social-actions">
-            <button class="like-btn">🤍 <span class="like-count">14</span> Likes</button>
-        </div>
+            <div class="feed">
+                <div class="story-card" data-post-id="post_01">
+                    <div class="story-header">
+                        <h3>@huskycosmonaut</h3>
+                        <button class="follow-btn" data-user="@huskycosmonaut">Follow</button>
+                    </div>
+                    <p class="story-text">My code finally pushed to GitHub and it felt like magic. 🌌</p>
+                    
+                    <div class="social-actions">
+                        <button class="like-btn">🤍 <span class="like-count">14</span> Likes</button>
+                    </div>
 
-        <div class="comments-section">
-            <div class="comments-list">
-                <div class="comment-item"><strong>@ghost_coder:</strong> Neat push! 🔥</div>
+                    <div class="comments-section">
+                        <div class="comments-list">
+                            <div class="comment-item"><strong>@ghost_coder:</strong> Neat push! 🔥</div>
+                        </div>
+                        <div class="comment-input-row">
+                            <input type="text" class="comment-input" placeholder="Write a comment...">
+                            <button class="send-comment-btn">Post</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="comment-input-row">
-                <input type="text" class="comment-input" placeholder="Write a comment...">
-                <button class="send-comment-btn">Post</button>
-            </div>
-        </div>
-    </div>
-</div>
         </section>
 
         <section id="match-page" class="app-page hidden">
@@ -69,6 +70,8 @@
             <div class="story-card">
                 <h3>@huskycosmonaut</h3>
                 <p>Your saved spooky stories and profile settings will load here soon...</p>
+                
+                <button id="go-to-login-btn" class="auth-btn" style="margin-top: 15px;">🔐 Login Information</button>
             </div>
         </section>
 
@@ -79,64 +82,53 @@
             </div>
         </section>
 
+        <section id="login-page" class="app-page hidden">
+            <div id="auth-container" class="auth-wrapper">
+                
+                <div id="signup-box" class="form-card">
+                    <h2>Create Player Card 👾</h2>
+                    <p class="form-subtitle">Join the Spookycloud Arcade</p>
+                    
+                    <form id="signup-form">
+                        <div class="input-group">
+                            <label for="signup-username">Username</label>
+                            <input type="text" id="signup-username" placeholder="@huskycosmonaut" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="signup-email">Email Address</label>
+                            <input type="email" id="signup-email" placeholder="you@example.com" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" placeholder="••••••••" required>
+                        </div>
+                        
+                        <button type="submit" class="auth-btn">Send Verification Code</button>
+                    </form>
+                </div>
+
+                <div id="verify-box" class="form-card hidden">
+                    <h2>Enter Verification Code 📬</h2>
+                    <p class="form-subtitle">We sent a 6-digit activation key to your inbox.</p>
+                    
+                    <form id="verify-form">
+                        <div class="input-group">
+                            <label for="verify-code">6-Digit Code</label>
+                            <input type="text" id="verify-code" placeholder="123456" maxlength="6" pattern="\d{6}" required>
+                        </div>
+                        
+                        <button type="submit" class="auth-btn verify-btn">Activate Account 🔥</button>
+                    </form>
+                    <p class="resend-text">Didn't get it? <a href="#" id="resend-link">Resend Code</a></p>
+                </div>
+
+            </div>
+        </section>
+
     </div>
 
     <script src="app.js"></script>
 </body>
-</html><div id="auth-container" class="auth-wrapper">
-    
-    <div id="signup-box" class="form-card">
-        <h2>Create Player Card 👾</h2>
-        <p class="form-subtitle">Join the Spookycloud Arcade</p>
-        
-        <form id="signup-form">
-            <div class="input-group">
-                <label for="signup-username">Username</label>
-                <input type="text" id="signup-username" placeholder="@huskycosmonaut" required>
-            </div>
-            
-            <div class="input-group">
-                <label for="signup-email">Email Address</label>
-                <input type="email" id="signup-email" placeholder="you@example.com" required>
-            </div>
-            
-            <div class="input-group">
-                <label for="signup-password">Password</label>
-                <input type="password" id="signup-password" placeholder="••••••••" required>
-            </div>
-            <div id="login-page" class="app-page hidden">
-
-    <div id="auth-container" class="auth-wrapper">
-        <div id="signup-box" class="form-card">
-            <h2>Create Player Card 👾</h2>
-            ... (your signup form code) ...
-        </div>
-
-        <div id="verify-box" class="form-card hidden">
-            <h2>Enter Verification Code 📬</h2>
-            ... (your verification form code) ...
-        </div>
-    </div>
-
-</div>
-            
-            <button type="submit" class="auth-btn">Send Verification Code</button>
-        </form>
-    </div>
-
-    <div id="verify-box" class="form-card hidden">
-        <h2>Enter Verification Code 📬</h2>
-        <p class="form-subtitle">We sent a 6-digit activation key to your inbox.</p>
-        
-        <form id="verify-form">
-            <div class="input-group">
-                <label for="verify-code">6-Digit Code</label>
-                <input type="text" id="verify-code" placeholder="123456" maxlength="6" pattern="\d{6}" required>
-            </div>
-            
-            <button type="submit" class="auth-btn verify-btn">Activate Account 🔥</button>
-        </form>
-        <p class="resend-text">Didn't get it? <a href="#" id="resend-link">Resend Code</a></p>
-    </div>
-
-</div>
+</html>
