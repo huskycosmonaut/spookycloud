@@ -4,22 +4,16 @@ const pages = document.querySelectorAll('.app-page');
 
 navButtons.forEach(button => {
     button.addEventListener('click', () => {
-        // 1. Remove the "active" highlight color from all buttons
+        // 1. Remove active highlight from all navbar buttons
         navButtons.forEach(btn => btn.classList.remove('active'));
         
-        // 2. Add the "active" highlight to the clicked button
-        button.classList.add('active'); // <-- FIX: Added .classList back here!
+        // 2. Add active highlight to the clicked button
+        button.classList.add('active');
 
-        // 3. Hide all pages completely
+        // 3. Hide ALL pages completely (including the login page!)
         pages.forEach(page => page.classList.add('hidden'));
 
-        // 4. Hide the authentication container when switching tabs
-        const authContainer = document.getElementById('auth-container');
-        if (authContainer) {
-            authContainer.classList.add('hidden');
-        }
-
-        // 5. Find the target page ID and unhide it
+        // 4. Find the target page ID and unhide it
         const targetPageId = button.getAttribute('data-target');
         const targetPage = document.getElementById(targetPageId);
         if (targetPage) {
@@ -27,6 +21,22 @@ navButtons.forEach(button => {
         }
     });
 });
+
+// ==========================================
+// NEW SUB-BUTTON PORTAL LOGIC
+// ==========================================
+const goToLoginBtn = document.getElementById('go-to-login-btn');
+if (goToLoginBtn) {
+    goToLoginBtn.addEventListener('click', () => {
+        // Hide the profile page specifically
+        const profilePage = document.getElementById('profile-page');
+        if (profilePage) profilePage.classList.add('hidden');
+
+        // Reveal the login page specifically!
+        const loginPage = document.getElementById('login-page');
+        if (loginPage) loginPage.classList.remove('hidden');
+    });
+}
 // ==========================================
 // SOCIAL INTERACTION LOGIC (FEED PAGE)
 // ==========================================
