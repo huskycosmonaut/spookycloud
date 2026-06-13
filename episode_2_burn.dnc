@@ -1,0 +1,30 @@
+# SCENE: MC's Dorm Room - Night
+BACKGROUND INT. HACKER DORM ROOM - NIGHT
+
+@MC stands screen left AND MC faces right
+@sound phone_vibrate_short
+
+        MC (talk_neutral_look_down)
+    (Another match. Let's see what groundbreaking opening line "ByteMe99" has for me.)
+
+# The App Interface pops up on screen
+@ui TEXT_BUBBLE_LEFT from "ByteMe99"
+    "Hey! Ur hot. Want to grab drinks at the campus bar right now? text me 555-0192"
+
+        MC (talk_eyeroll)
+    (Right. No 'hello,' no asking what my major is, not even a comment on my profile. Just straight to the execution phase.)
+
+@ui TEXT_BUBBLE_RIGHT from "Cosmos_Decoder"
+    "I usually like to actually talk to someone before grabbing drinks. What kind of projects are you working on?"
+
+@ui TEXT_BUBBLE_LEFT from "ByteMe99"
+    "lol too much reading. just come hang out, we can talk there. u down or what?"
+
+# Sasha loses her mind
+@MC starts scratch_head_defensive
+
+        MC (talk_angry_arms_crossed)
+    (Unbelievable. It's an endless loop of low-effort pings. Everyone just wants the fast-forward button.)
+
+@MC starts phone_drop
+    I am *this* close to deleting this entire server partition off my phone.
